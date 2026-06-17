@@ -8,7 +8,6 @@ typedef struct
     int value;
 } matrix;
 
-// Function to read the sparse matrix from the user
 void readSparse(matrix mat[], int matrixNumber)
 {
     printf("\n--- Matrix %d ---\n", matrixNumber);
@@ -33,7 +32,6 @@ void readSparse(matrix mat[], int matrixNumber)
     }
 }
 
-// Function to print the sparse matrix in triplet format
 void printSparse(matrix mat[])
 {
     int nonZero = mat[0].value;
@@ -46,24 +44,20 @@ void printSparse(matrix mat[])
     printf("\n");
 }
 
-// Function to add two sparse matrices
 void addSparse(matrix mat1[], matrix mat2[], matrix result[])
 {
-    // Check if dimensions of the two matrices match
     if (mat1[0].row != mat2[0].row || mat1[0].col != mat2[0].col)
     {
         printf("\nError: Matrix dimensions must match for addition. Addition aborted.\n");
-        result[0].value = 0; // Set result to empty
+        result[0].value = 0; 
         return;
     }
-    // Set the dimensions for the result matrix
     result[0].row = mat1[0].row;
     result[0].col = mat1[0].col;
 
     int i = 1, j = 1, k = 1;
     int nonZero1 = mat1[0].value;
     int nonZero2 = mat2[0].value;
-    // Traverse both matrices
     while (i <= nonZero1 && j <= nonZero2)
     {
         if (mat1[i].row < mat2[j].row || (mat1[i].row == mat2[j].row && mat1[i].col < mat2[j].col))
@@ -88,7 +82,6 @@ void addSparse(matrix mat1[], matrix mat2[], matrix result[])
             j++;
         }
     }
-    // Copy remaining elements
     while (i <= nonZero1)
     {
         result[k++] = mat1[i++];
@@ -98,36 +91,32 @@ void addSparse(matrix mat1[], matrix mat2[], matrix result[])
         result[k++] = mat2[j++];
     }
 
-    // Update total non-zero elements in the result matrix
     result[0].value = k - 1;
 }
 
-// Function to print the sparse matrix as a normal 2D matrix
 void printAsNormalMatrix(matrix mat[])
 {
     int totalRows = mat[0].row;
     int totalCols = mat[0].col;
     int totalNonZero = mat[0].value;
 
-    int k = 1; // Index to track the non-zero elements in the triplet array
+    int k = 1; 
 
     for (int r = 0; r < totalRows; r++)
     {
         for (int c = 0; c < totalCols; c++)
         {
-            // If the current grid position matches the triplet's row and column
             if (k <= totalNonZero && mat[k].row == r && mat[k].col == c)
             {
                 printf("%d\t", mat[k].value);
-                k++; // Move to the next non-zero element
+                k++; 
             }
             else
             {
-                // Otherwise, it's a zero
                 printf("0\t");
             }
         }
-        printf("\n"); // New line after each row
+        printf("\n"); 
     }
 }
 
@@ -137,7 +126,6 @@ int main()
 
     printf("=== Sparse Matrix Addition ===\n");
 
-    // Read the two matrices
     readSparse(mat1, 1);
     readSparse(mat2, 2);
 
@@ -147,10 +135,8 @@ int main()
     printf("--- Sparse Matrix 2 ---\n");
     printSparse(mat2);
 
-    // Add them and store in result
     addSparse(mat1, mat2, result);
 
-    // Only print the result if the addition was successful (dimensions matched)
     if (result[0].value >= 0 && mat1[0].row == mat2[0].row && mat1[0].col == mat2[0].col)
     {
         printf("--- Resultant Matrix ---\n");
